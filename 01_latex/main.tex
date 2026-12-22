@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
+\usepackage{indentfirst}
 \usepackage[a4paper, margin=2.5cm]{geometry}
 \usepackage{graphicx} % Para inserir imagens
 \usepackage[hidelinks]{hyperref} % Para links clicáveis no sumário e URLs
@@ -17,45 +18,72 @@
 \maketitle
 
 \begin{abstract}
-Este relatório documenta o desenvolvimento, a modelagem e a análise experimental de uma bancada de controle automatizado de ambiente, integrando projeto mecânico (CAD 2D/3D), projeto eletrônico (KiCad), análise de dados (SciDAVis) e controle de versão profissional com Git e GitHub.
+Este relatório apresenta o projecto, a modelagem e a validação experimental inicial de uma bancada compacta de controlo automatizado de ambiente, concebida para o cultivo de diferentes variedades de pimentas em espaço reduzido. A proposta integra levantamento dimensional e desenho técnico em CAD 2D/3D, esquemáticos e interligação electrónica no KiCad, aquisição e análise de dados no SciDAVis, além de documentação em \LaTeX{} e controlo de versões via Git e GitHub. O protótipo prioriza a reprodutibilidade das condições ambientais e a geração de séries temporais consistentes para subsidiar etapas futuras de modelagem e controlo.
 \end{abstract}
 
 \tableofcontents
 \newpage
 
 \section{Introdução}
-Descreva aqui a motivação do projeto, o problema que a bancada resolve e o contexto da engenharia de controle e automação.
+Este projeto propõe o desenvolvimento de uma estufa automatizada e compacta para o cultivo de diferentes variedades de pimentas em espaço reduzido. Como cada cultivo exige faixas distintas de temperatura, água e nutrientes, o manejo manual torna-se pouco reprodutível e dificulta a manutenção das condições ideais de crescimento.
+
+Para isso, será construída uma bancada física instrumentada, capaz de monitorar e atuar sobre os parâmetros ambientais de interesse e gerar dados experimentais reais para análise. O escopo desta etapa concentra-se na validação do protótipo em escala reduzida, servindo de base para estudos futuros de modelagem e controle, sem abranger sistemas comerciais de larga escala ou controle multivariável complexo.
 
 \section{Objetivos}
+
 \subsection{Objetivo Geral}
-Projetar, documentar e validar uma bancada de controle automatizado de ambiente.
+Projetar, construir e validar uma bancada compacta e automatizada para o monitoramento e controle de variáveis ambientais no cultivo de diferentes variedades de pimentas, permitindo a coleta de dados experimentais para análise.
 
 \subsection{Objetivos Específicos}
 \begin{itemize}
-    \item Elaborar o desenho técnico 2D no AutoCAD.
-    \item Desenvolver o esquemático elétrico e a PCB no KiCad.
-    \item Modelar a estrutura mecânica em 3D no SolidWorks.
-    \item Coletar e analisar os dados experimentais no SciDAVis.
-    \item Versionar toda a documentação no GitHub seguindo boas práticas (\textit{Conventional Commits}).
+    \item Levantamento dimensional e elaboração de desenhos técnicos 2D das peças e do \textit{layout} da bancada no AutoCAD, servindo de base para posterior modelagem 3D e montagem no SolidWorks;
+    \item Elaboração dos esquemáticos e diagramas de interligação (AutoCAD/KiCad) para a instrumentação e acionamento dos atuadores;
+    \item Implementação da lógica de monitoramento e controle das variáveis ambientais de interesse;
+    \item Aquisição, organização e análise dos dados experimentais obtidos em operação (SciDAVis);
+    \item Documentação técnica rastreável de todo o ciclo de desenvolvimento em \LaTeX{} e controle de versão via Git.
 \end{itemize}
 
 \section{Metodologia e Ferramentas}
-Detalhe as ferramentas utilizadas em cada etapa e o fluxo de trabalho adotado no projeto.
+A metodologia adopta uma abordagem iterativa e rastreável entre medição física, desenho técnico, instrumentação, análise experimental e documentação. O ciclo segue a sequência \textit{source-modify-commit-push}: apenas os ficheiros-fonte (como \texttt{01\_latex/main.tex}) são versionados de forma contínua no Git/GitHub via terminal, enquanto exportações em PDF são tratadas como marcos pontuais.
 
+\begin{itemize}
+    \item \textbf{Levantamento dimensional:} medição directa das peças e do espaço disponível com paquímetro (registar aqui a marca, resolução nominal e estimativa de incerteza quando definidas).
+    \item \textbf{Desenho mecânico e \textit{layout}:} AutoCAD para plantas 2D, cotas e arranjo inicial, servindo de base para modelagem 3D e montagem posterior no SolidWorks.
+    \item \textbf{Electrónica e interligação:} KiCad para esquemáticos, lista de componentes e \textit{layout} de placa/painel, mantendo a escolha entre CLP e microcontrolador aberta até à validação de requisitos.
+    \item \textbf{Aquisição e análise de dados:} SciDAVis para tratamento de séries temporais, métricas de resposta e propagação de incertezas.
+    \item \textbf{Documentação e controlo de versões:} \LaTeX{} (com \texttt{indentfirst} para recuo uniforme) e Git/GitHub por linha de comandos para preservar a integridade do histórico.
+\end{itemize}
 \section{Desenvolvimento}
+
 \subsection{Projeto 2D (AutoCAD)}
-\textit{(Em andamento — inserir plantas e diagramas.)}
+Etapa inicial do projeto mecânico e de \textit{layout}, priorizada pela disponibilidade imediata da ferramenta. Serão consolidados o arranjo físico da bancada em espaço reduzido, cotas principais obtidas por medição direta com paquímetro, posicionamento de suportes e rotas de cabeamento/tubulação.
+\begin{itemize}
+    \item \textbf{Entregáveis previstos:} plantas cotadas, vistas de referência e diagramas iniciais de interligação.
+    \item \textbf{Critério de conclusão:} ausência de conflitos geométricos evidentes entre compartimentos de cultivo e módulos de acionamento.
+\end{itemize}
 
 \subsection{Projeto Eletrônico (KiCad)}
-\textit{(Em andamento — inserir esquemático, lista de componentes e layout da PCB.)}
+Definição da arquitetura de instrumentação e potência para leitura de variáveis ambientais e acionamento dos atuadores (com avaliação posterior entre CLP e microcontrolador conforme custo, espaço e aquisição de dados).
+\begin{itemize}
+    \item \textbf{Entregáveis previstos:} esquemático funcional, lista de componentes (BOM), proteção/isolação e \textit{layout} da PCB (ou painel de bornes).
+    \item \textbf{Critério de conclusão:} compatibilidade elétrica (tensões, correntes e sinais) verificada antes da montagem física.
+\end{itemize}
 
 \subsection{Modelagem 3D (SolidWorks)}
-\textit{(Em andamento — inserir vistas isométricas e detalhes da montagem.)}
+Transposição das medições físicas (obtidas com paquímetro) e dos desenhos 2D para modelos paramétricos e montagem completa da bancada, permitindo verificar folgas, interferências e acessibilidade para manutenção.
+\begin{itemize}
+    \item \textbf{Entregáveis previstos:} peças modeladas a partir do levantamento dimensional, vistas isométricas e vistas explodidas.
+    \item \textbf{Critério de conclusão:} montagem sem interferências mecânicas críticas e alinhada ao \textit{layout} validado.
+\end{itemize}
 
 \section{Análise de Dados (SciDAVis)}
-\textit{(Em andamento — inserir tabelas, gráficos e análise estatística.)}
+Consolidação dos registros experimentais coletados durante a operação da bancada para avaliar estabilidade, repetibilidade e desempenho das malhas de controle.
+\begin{itemize}
+    \item \textbf{Entregáveis previstos:} tabelas de ensaio, curvas temporais, métricas de erro/resposta e estimativa de incertezas.
+    \item \textbf{Critério de conclusão:} rastreabilidade entre arquivos brutos, parâmetros de ajuste e conclusões do relatório.
+\end{itemize}
 
 \section{Conclusão}
-Apresente os resultados obtidos e os próximos passos ou melhorias futuras.
+Seção reservada à síntese dos resultados experimentais, limitações observadas no protótipo em escala reduzida e próximos passos de controle (incluindo eventual transição para estratégias multivariáveis ou expansão do sistema).
 
 \end{document}
