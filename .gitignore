@@ -1,0 +1,32 @@
+# Sistema operacional (Windows)
+Thumbs.db
+Desktop.ini
+
+# LaTeX (arquivos auxiliares de compilação)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# AutoCAD
+*.bak
+*.dwl
+*.dwl2
+*.sv$
+
+# KiCad
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+
+# SolidWorks
+~$*.sld*
+*.swp
