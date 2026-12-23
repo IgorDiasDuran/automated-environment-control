@@ -1,13 +1,18 @@
 \documentclass[12pt, a4paper]{article}
 
-% Pacotes essenciais para português e formatação
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
 \usepackage{indentfirst}
 \usepackage[a4paper, margin=2.5cm]{geometry}
-\usepackage{graphicx} % Para inserir imagens
-\usepackage[hidelinks]{hyperref} % Para links clicáveis no sumário e URLs
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
 
 \title{\textbf{Relatório Técnico:} Bancada de Controle Automatizado de Ambiente}
 \author{Igor Dias Duran \\ Engenharia de Controle e Automação — UNIFEI}
@@ -27,16 +32,16 @@ Este relatório apresenta o projecto, a modelagem e a validação experimental i
 \section{Introdução}
 Este projeto propõe o desenvolvimento de uma estufa automatizada e compacta para o cultivo de diferentes variedades de pimentas em espaço reduzido. Como cada cultivo exige faixas distintas de temperatura, água e nutrientes, o manejo manual torna-se pouco reprodutível e dificulta a manutenção das condições ideais de crescimento.
 
-Para isso, será construída uma bancada física instrumentada, capaz de monitorar e atuar sobre os parâmetros ambientais de interesse e gerar dados experimentais reais para análise. O escopo desta etapa concentra-se na validação do protótipo em escala reduzida, servindo de base para estudos futuros de modelagem e controle, sem abranger sistemas comerciais de larga escala ou controle multivariável complexo.
+Para isso, será construída uma bancada física instrumentada, adaptada a um móvel base já disponível (26~cm de largura, 89~cm de altura e 33,5~cm de profundidade internos), capaz de monitorar e atuar sobre os parâmetros ambientais de interesse e gerar dados experimentais reais para análise. O escopo desta etapa concentra-se na validação do protótipo em escala reduzida com o hardware disponível --- reservando a aquisição complementar de módulos de controle, sensores e proteções para a fase de expansão em 2027 ---, servindo de base para estudos futuros de modelagem e controle, sem abranger sistemas comerciais de larga escala ou controle multivariável complexo.
 
 \section{Objetivos}
 
 \subsection{Objetivo Geral}
-Projetar, construir e validar uma bancada compacta e automatizada para o monitoramento e controle de variáveis ambientais no cultivo de diferentes variedades de pimentas, permitindo a coleta de dados experimentais para análise.
+Projetar, construir e validar uma bancada compacta e automatizada para o monitoramento e controle de variáveis ambientais no cultivo de diferentes variedades de pimentas, integrada a um móvel base existente, permitindo a coleta de dados experimentais para análise.
 
 \subsection{Objetivos Específicos}
 \begin{itemize}
-    \item Levantamento dimensional e elaboração de desenhos técnicos 2D das peças e do \textit{layout} da bancada no AutoCAD, servindo de base para posterior modelagem 3D e montagem no SolidWorks;
+    \item Levantamento dimensional do móvel base e dos componentes disponíveis, com elaboração de desenhos técnicos 2D das peças e do \textit{layout} da bancada no AutoCAD, servindo de base para posterior modelagem 3D e montagem no SolidWorks;
     \item Elaboração dos esquemáticos e diagramas de interligação (AutoCAD/KiCad) para a instrumentação e acionamento dos atuadores;
     \item Implementação da lógica de monitoramento e controle das variáveis ambientais de interesse;
     \item Aquisição, organização e análise dos dados experimentais obtidos em operação (SciDAVis);
@@ -47,12 +52,52 @@ Projetar, construir e validar uma bancada compacta e automatizada para o monitor
 A metodologia adopta uma abordagem iterativa e rastreável entre medição física, desenho técnico, instrumentação, análise experimental e documentação. O ciclo segue a sequência \textit{source-modify-commit-push}: apenas os ficheiros-fonte (como \texttt{01\_latex/main.tex}) são versionados de forma contínua no Git/GitHub via terminal, enquanto exportações em PDF são tratadas como marcos pontuais.
 
 \begin{itemize}
-    \item \textbf{Levantamento dimensional:} medição directa das peças e do espaço disponível com paquímetro (registar aqui a marca, resolução nominal e estimativa de incerteza quando definidas).
-    \item \textbf{Desenho mecânico e \textit{layout}:} AutoCAD para plantas 2D, cotas e arranjo inicial, servindo de base para modelagem 3D e montagem posterior no SolidWorks.
+    \item \textbf{Levantamento dimensional:} medição directa das peças e do móvel base da estufa ($260 \times 890 \times 335$~mm internos; registrar espessuras de chapas, aberturas e folgas úteis) com paquímetro e trena/régua (registar aqui a marca, resolução nominal e estimativa de incerteza quando definidas).
+    \item \textbf{Desenho mecânico e \textit{layout}:} AutoCAD para plantas 2D, cotas e arranjo inicial dentro do envelope do móvel base, servindo de base para modelagem 3D e montagem posterior no SolidWorks.
     \item \textbf{Electrónica e interligação:} KiCad para esquemáticos, lista de componentes e \textit{layout} de placa/painel, mantendo a escolha entre CLP e microcontrolador aberta até à validação de requisitos.
     \item \textbf{Aquisição e análise de dados:} SciDAVis para tratamento de séries temporais, métricas de resposta e propagação de incertezas.
     \item \textbf{Documentação e controlo de versões:} \LaTeX{} (com \texttt{indentfirst} para recuo uniforme) e Git/GitHub por linha de comandos para preservar a integridade do histórico.
 \end{itemize}
+
+
+\subsection{Inventário de Componentes (01 a 09)}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Levantamento físico e especificações nominais dos itens catalogados para o MVP.}
+\label{tab:inventario_01_09}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}c Y >{\raggedright\arraybackslash}p{0.34\linewidth} c >{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Componente / Modelo} & \textbf{Especificações principais} & \textbf{Qtd.} & \textbf{Status} \\
+\midrule
+01 & Móvel / estrutura base da estufa & $260 \times 890 \times 335$~mm (L$\times$A$\times$P int.; conferir aberturas e folgas) & 1 & Base mecânica \\
+02 & Termohigrômetro digital c/ sonda & IN/OUT (-50 a +70~$^\circ$C, $\pm$1~$^\circ$C); RH 10--99\% ($\pm$5\%); 1$\times$ AAA & 1 & Triagem \\
+03 & Interruptor de passagem em linha & Caixa plástica branca, tecla basculante (confirmar A/V) & 2 & Corte / teste \\
+04 & Disjuntor Tramontina TDJ3 C16 & Ref.\ \texttt{58011/105}; 1P, 16~A, Curva C, 240/415~V, NBR NM 60898 & 1 & Proteção \\
+05 & Medidor de pH Bomvink BOM-6809 & 0,0--14,0~pH ($\pm$0,1~pH); comp.\ 0--50~$^\circ$C; sonda de vidro & 1 & Manual \\
+06 & Temporizador Exbom TMD-TB91A & Bivolt 127--220~V/60~Hz; máx.\ 10~A / 2200~W; semanal & 1 & Fotoperíodo \\
+07 & Painel LED \textit{grow} GL-65W & \texttt{QBC650PRO-EU}; 65~W; driver \texttt{ES-600Q-72A} (50--80~V, 600~mA) & 1 cj. & Iluminação \\
+08 & Filtro carvão ativado (\texttt{SKU494297}) & Esponja $128 \times 128$~mm para exaustor tipo 493 & 10 pçs & Reserva \\
+09 & Termômetro infravermelho laser & Faixa -50 a 400~$^\circ$C (-58 a 752~$^\circ$F) & 1 & Térmico \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Nota:} consolida a estrutura base e os componentes de instrumentação, proteção, comutação, iluminação principal e filtragem do MVP experimental.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsubsection*{Pendências de Metrologia e Engenharia}
+\begin{itemize}
+    \item \textbf{Dimensões (paquímetro):} registrar cotas externas, furações e encaixes de cada item (iniciando pelo disjuntor Tramontina TDJ3 C16 --- trilho DIN 35~mm e bornes).
+    \item \textbf{Incerteza e calibração:} declarar limitações dos sensores de baixo custo (termohigrômetro, medidor de pH e pirômetro IR) e não utilizá-los como referência primária de malha fechada sem calibração.
+    \item \textbf{Expansão futura (2027):} aquisição de controlador (ESP32/CLP), relés optoacoplados/SSR, sensores digitais I2C (SHT31/BME280), interruptor DR (30~mA) e dutos de 100~mm.
+\end{itemize}
+
 \section{Desenvolvimento}
 
 \subsection{Projeto 2D (AutoCAD)}
